@@ -1,0 +1,24 @@
+-- === CASOS VALIDOS ===
+int8 s1 := -128.
+int8 s2 := 50.
+uint8 u1 := 200.
+uint8 u2 := 0x7F.
+
+inicio:
+s1 := s2 + 10.          -- valido: int8 + [0,127] -> int8
+u1 := u2 - 5.           -- valido: uint8 - [0,127] -> uint8
+s1 := u1.               -- valido: signed <- unsigned (reinterpretacion 8 bits)
+u2 := s1 | u1.          -- valido: int8 | uint8 -> uint8
+u2 := s2 &| 10.         -- valido: int8 &| [0,127] -> uint8
+if s1 < 100 then fin.   -- valido: int8 < [0,127]
+
+-- === ERRORES SEMANTICOS ESPERADOS ===
+int8 err_rango := -200. -- Error: fuera de [-128, 255]
+int8 err_suma := s1 + u1. -- Error: incompatibilidad en suma (int8 + uint8)
+uint8 err_asig := s1.   -- Error: asignacion prohibida unsigned <- signed
+uint8 err_neg := -u1.   -- Error: '-' unario no permitido en unsigned
+if s1 == u1 then fin.   -- Error: incompatibilidad en condicion
+then etiqueta_fantasma. -- Error: etiqueta nunca definida
+u2 := s1 && s2.         -- Error: (uint8 <- int8)
+
+fin:
