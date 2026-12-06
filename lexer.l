@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "semantico.h"
+#include "tac.h"
 #include "parser.tab.h"
 
 int errores_lexicos = 0;
@@ -10,6 +11,7 @@ int errores_lexicos = 0;
 
 %option noyywrap
 %option yylineno
+%option nounput noinput
 
 %%
 

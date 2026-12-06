@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "tac.h"
+#include "codegen.h"
 
-/* Declaraciones externas provistas por Flex y Bison */
 extern FILE *yyin;
 extern int yylineno;
 extern int errores_lexicos;
@@ -35,11 +36,6 @@ int main(int argc, char **argv) {
 
     int total_errores = errores_lexicos + errores_sintacticos+ errores_semanticos;
 
-    /* Fase 3: Análisis semántico */
-    /* Si ya tienes errores_semanticos, súmalo aquí:
-       total_errores += errores_semanticos;
-    */
-
     if (total_errores > 0) {
         fprintf(stderr, "\nCompilacion detenida: %d error(es) encontrado(s) "
                         "(Lexicos: %d, Sintacticos: %d, Semanticos: %d).\n",
@@ -48,10 +44,7 @@ int main(int argc, char **argv) {
     }
 
     printf("Analisis lexico y sintactico exitoso (0 errores).\n");
-    /* Siguientes fases:
-       1. Imprimir / guardar Código de Tres Direcciones (TAC)
-       2. Generar ensamblador Motorola 68HC11 (ORG $0000 / ORG $C000)
-    */
-
+    imprimir_tac();
+    generar_asm();
     return 0;
 }

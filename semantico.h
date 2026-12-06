@@ -7,6 +7,8 @@ typedef struct {
     TipoDato tipo;
     int es_literal;
     int valor;
+    int es_temp;
+    char dir[32];
 } ExprInfo;
 
 int en_rango_8bits(int valor, int linea);

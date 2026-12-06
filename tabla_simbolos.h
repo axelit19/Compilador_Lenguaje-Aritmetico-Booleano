@@ -28,5 +28,6 @@ TipoDato obtener_tipo_variable(const char *nombre, int linea);
 void registrar_uso_etiqueta(const char *nombre, int linea);
 void definir_etiqueta(const char *nombre, int linea);
 void verificar_etiquetas_pendientes(void);
+void emitir_variables_asm(void);
 
 #endif

@@ -99,3 +99,9 @@ void verificar_etiquetas_pendientes(void) {
         }
     }
 }
+
+void emitir_variables_asm(void) {
+    for (int i = 0; i < num_vars; i++) {
+        printf("%-12s RMB 1\n", tabla_vars[i].nombre);
+    }
+}
