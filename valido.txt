@@ -3,6 +3,8 @@ int8 s1 := -128.
 uint8 u2 := 0x7F.
 
 inicio:
-s1 := s2 + 10.                
+s1 := s1 + 10. 
+u2:= u2 &| 1.               
 if s1 < 100 then fin.
+then inicio.
 fin:

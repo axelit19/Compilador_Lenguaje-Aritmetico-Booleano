@@ -1,4 +1,4 @@
 int8 s1:= -128.
-int u1:= 200.
+uint8 u1:= 200.
 
 int8 suma := s1 + u1.
